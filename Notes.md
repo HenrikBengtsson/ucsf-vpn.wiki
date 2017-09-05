@@ -32,7 +32,13 @@ dpkg -i pulse-5.3R2.i386.deb
 dpkg -i pulse-5.3R2.i386.deb
 ```
 
-All Pulse software and libraries are installed in `/usr/local/pulse/`, with checksums as below:
+All Pulse software and libraries are installed in `/usr/local/pulse/`;
+```sh
+$ cat /usr/local/pulse/version.txt
+Version: 5.3R2
+Build Number: 422
+```
+File checksums:
 ```r
 md5sum /usr/local/pulse/*
 md5sum: /usr/local/pulse/html: Is a directory
@@ -51,3 +57,4 @@ a03ffbd199ddc62ed5a458b7821e559a  /usr/local/pulse/pulsediag
 a0c9489aaee4d7df935c7b7a8d90b6a9  /usr/local/pulse/README
 8a4da1b467ecabcadc2c19a9e59c5913  /usr/local/pulse/version.txt
 ```
+
