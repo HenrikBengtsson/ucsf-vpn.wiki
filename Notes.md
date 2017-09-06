@@ -12,6 +12,16 @@ pulseUi
 
 ## Installation
 
+### Downloads
+Closed-source binaries for the Junos Pulse Secure client is available for RedHat and Debian Linux distributions. 
+ They can be downloaded from [software.ucsf.edu](https://software.ucsf.edu/content/vpn-virtual-private-network) ([access via browser-based UCSF VPN](https://remote.ucsf.edu/content/,DanaInfo=software.ucsf.edu,SSL,SSO=U+vpn-virtual-private-network)), which requires MyAccess login.
+
+```sh
+$ md5sum pulse-5.3R2.i386.*
+a787628f87887b173bd7999aaefe0532  pulse-5.3R2.i386.deb
+c79448954217813c53cef467c985ba2f  pulse-5.3R2.i386.rpm
+```
+
 ### Installing on Debian
 
 Before trying to install Pulse on Debian, make sure that 32-bit packages are found:
@@ -19,12 +29,6 @@ Before trying to install Pulse on Debian, make sure that 32-bit packages are fou
 dpkg --add-architecture i386
 apt update
 ```
-and validate the correctness of the downloaded file:
-```sh
-$ md5sum pulse-5.3R2.i386.deb
-a787628f87887b173bd7999aaefe0532  pulse-5.3R2.i386.deb
-```
-
 Then, run:
 ```sh
 dpkg -i pulse-5.3R2.i386.deb
