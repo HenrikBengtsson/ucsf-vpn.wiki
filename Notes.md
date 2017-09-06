@@ -26,22 +26,39 @@ c79448954217813c53cef467c985ba2f  pulse-5.3R2.i386.rpm
 
 Before trying to install Pulse on Debian, make sure that 32-bit packages are found:
 ```sh
-dpkg --add-architecture i386
-apt update
+$ sudo dpkg --add-architecture i386
+$ sudo apt update
 ```
 Then, run:
 ```sh
-dpkg -i pulse-5.3R2.i386.deb
-/usr/local/pulse/PulseClient.sh install_dependency_packages
-dpkg -i pulse-5.3R2.i386.deb
+$ sudo dpkg -i pulse-5.3R2.i386.deb
+$ /usr/local/pulse/PulseClient.sh install_dependency_packages
+$ sudo dpkg -i pulse-5.3R2.i386.deb
+[...]
+(Reading database ... 409579 files and directories currently installed.)
+Preparing to unpack pulse-5.3R2.i386.deb ...
+Do you want to clean up the connection store? [Yy/Nn] y
+Unpacking pulse (5.3) over (5.3) ...
+
+Setting up pulse (5.3) ...
+Please refer /usr/local/pulse/README for instructions to launch the Pulse Client
+$
 ```
 
 All Pulse software and libraries are installed in `/usr/local/pulse/`;
 ```sh
+$ /usr/local/pulse/pulsesvc --version
+Pulse Secure Network Connect client for Linux.
+Version         : 5.3
+Release Version : 5.3-2-Build422
+Build Date/time : Jun  6 2017 21:29:46
+Copyright 2016 Pulse Secure
+
 $ cat /usr/local/pulse/version.txt
 Version: 5.3R2
 Build Number: 422
 ```
+
 File checksums:
 ```r
 md5sum /usr/local/pulse/*
