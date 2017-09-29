@@ -3,12 +3,20 @@
 These notes will eventually make it into the README or a separate INSTALL file.
 
 ## Running
+
+### Pulse Secure GUI
+
 To launching the Pulse Secure GUI from the command line, use:
 ```sh
 export PATH="/usr/local/pulse:${PATH}"
 export LD_LIBRARY_PATH="/usr/local/pulse:${LD_LIBRARY_PATH}"
 pulseUi
 ```
+
+### Pulse Secure Command-Line Client
+
+It appears that the Pulse command-line interface is not supported as of now (Sept 2017).  People who can successfully connect via the GUI reports that they fail to connect via the command-line client.  It is not clear whether the problem is due to using incorrect command-line options or the VPN server is not configured to accept success requests.
+
 
 ### Logs
 The Pulse log can be found in `~/.pulse_secure/pulse/pulsesvc.log`.  For an example of the log from a successful connection, see [Pulse Secure: Troubleshooting](https://github.com/HenrikBengtsson/ucsf-vpn/wiki/Pulse-Secure:-Troubleshooting).
