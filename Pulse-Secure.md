@@ -2,6 +2,16 @@
 
 These notes will eventually make it into the README or a separate INSTALL file.
 
+## Requirements
+
+The Pulse Secure GUI needs the following ports in order to successfully communicate with Network Connection and to connect the UCSF VPN server:
+
+* UDP port 4242 on loopback address
+* TCP port 443
+
+Sources: PulseSecure [KB21762](https://kb.pulsesecure.net/articles/Pulse_Secure_Article/KB21762)
+
+
 ## Running
 
 ### Pulse Secure GUI
