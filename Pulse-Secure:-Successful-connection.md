@@ -1,3 +1,5 @@
+# Successful connection
+
 Here is what the Pulse logs look like after starting the Pulse GUI and successfully connecting and getting a functional UCSF VPN connection.
 ```sh
 $ cat ~/.pulse_secure/pulse/pulsesvc.log
