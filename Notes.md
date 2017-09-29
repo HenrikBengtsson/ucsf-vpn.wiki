@@ -10,6 +10,9 @@ export LD_LIBRARY_PATH="/usr/local/pulse:${LD_LIBRARY_PATH}"
 pulseUi
 ```
 
+### Logs
+The Pulse log can be found in `~/.pulse_secure/pulse/pulsesvc.log`.
+
 ## Installation
 
 ### Downloads
