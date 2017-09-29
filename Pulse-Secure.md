@@ -19,7 +19,7 @@ It appears that the Pulse command-line interface is not supported as of now (Sep
 
 
 ### Logs
-The Pulse log can be found in `~/.pulse_secure/pulse/pulsesvc.log`.  For an example of the log from a successful connection, see [Pulse Secure: Troubleshooting](https://github.com/HenrikBengtsson/ucsf-vpn/wiki/Pulse-Secure:-Troubleshooting).
+The Pulse log can be found in `~/.pulse_secure/pulse/pulsesvc.log`.  For an example of the log from a successful connection, see [Pulse Secure: Successful connection](https://github.com/HenrikBengtsson/ucsf-vpn/wiki/Pulse-Secure:-Successful-connection).
 
 ## Installation
 
