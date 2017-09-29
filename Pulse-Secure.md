@@ -11,7 +11,7 @@ pulseUi
 ```
 
 ### Logs
-The Pulse log can be found in `~/.pulse_secure/pulse/pulsesvc.log`.
+The Pulse log can be found in `~/.pulse_secure/pulse/pulsesvc.log`.  For an example of the log from a successful connection, see [Pulse Secure: Troubleshooting](https://github.com/HenrikBengtsson/ucsf-vpn/wiki/Pulse-Secure:-Troubleshooting).
 
 ## Installation
 
