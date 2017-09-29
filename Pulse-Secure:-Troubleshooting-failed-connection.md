@@ -60,7 +60,7 @@ Here is what the log looks like after attempting to connect using the Pulse Secu
 ```
 
 Here's the `diff` between logs of a successful connection (on a different machine) and the above failed attempt:
-```sh
+```diff
 $ diff <(cut -d ' ' -f 3- pulsesvc.log.success) <(cut -d ' ' -f 3- pulsesvc.log.fail)
 1,23c1,2
 < pulseui.info /usr/lib/i386-linux-gnu/libproxy.so.1 loaded (pulseProxy.cpp:151)
