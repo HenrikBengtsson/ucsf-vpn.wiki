@@ -58,3 +58,67 @@ Here is what the log looks like after attempting to connect using the Pulse Secu
 20170929155221.310327 pulsesvc[p23006.t23006] pulseui.info pid of pulsesvc = 0 (pulseUi.cpp:145)
 20170929155221.310445 pulsesvc[p23006.t23006] pulseui.info pulsesvc is already terminated (pulseUi.cpp:193)
 ```
+
+Here's the `diff` between logs of a successful connection (on a different machine) and the above failed attempt:
+```sh
+$ diff <(cut -d ' ' -f 3- pulsesvc.log.success) <(cut -d ' ' -f 3- pulsesvc.log.fail)
+1,23c1,2
+< pulseui.info /usr/lib/i386-linux-gnu/libproxy.so.1 loaded (pulseProxy.cpp:151)
+< pulseui.info  proxy is direct:// (pulseProxy.cpp:185)
+< pulseui.info Protocol :direct Credential :  (pulseProxy.cpp:58)
+< pulseui.info Proxy used is NULL (pulseUi.cpp:717)
+< pulseui.info Proxy Host is NULL (pulseUi.cpp:718)
+< pulseui.info Proxy Port is 0 (pulseUi.cpp:719)
+< pulseui.info Proxy UserName is NULL (pulseUi.cpp:720)
+< pulseui.info Proxy Password is NULL (pulseUi.cpp:721)
+< pulseui.error  Proxy is not used/set (pulseUi.cpp:751)
+< pulseui.info Proxy object is delete (pulseProxy.cpp:26)
+< pulseui.info In create new window (pulseUi.cpp:646)
+< pulseui.info /usr/lib/i386-linux-gnu/libproxy.so.1 loaded (pulseProxy.cpp:151)
+< pulseui.info  proxy is direct:// (pulseProxy.cpp:185)
+< pulseui.info Protocol :direct Credential :  (pulseProxy.cpp:58)
+< pulseui.info Proxy used is NULL (pulseUi.cpp:717)
+< pulseui.info Proxy Host is NULL (pulseUi.cpp:718)
+< pulseui.info Proxy Port is 0 (pulseUi.cpp:719)
+< pulseui.info Proxy UserName is NULL (pulseUi.cpp:720)
+< pulseui.info Proxy Password is NULL (pulseUi.cpp:721)
+< pulseui.error  Proxy is not used/set (pulseUi.cpp:751)
+< pulseui.info Proxy object is delete (pulseProxy.cpp:26)
+< pulseui.info /usr/lib/i386-linux-gnu/libproxy.so.1 loaded (pulseProxy.cpp:151)
+< pulseui.info  proxy is direct:// (pulseProxy.cpp:185)
+---
+> pulseui.info /usr/lib/i386-linux-gnu/libproxy.so.1 loaded 
+> pulseui.info  proxy is direct://
+33,34c12,13
+< pulseui.info /usr/lib/i386-linux-gnu/libproxy.so.1 loaded (pulseProxy.cpp:151)
+< pulseui.info  proxy is direct:// (pulseProxy.cpp:185)
+---
+> pulseui.info /usr/lib/i386-linux-gnu/libproxy.so.1 loaded 
+> pulseui.info  proxy is direct://
+48,50c27,43
+< pulseui.info pid of pulsesvc = 2560 (pulseUi.cpp:145)
+< pulseui.info received onConnect (pulseUiLib.cpp:444)
+< DSInet.info IVE host remote.ucsf.edu resolved to 169.230.251.90, port 443 (dsinet.cpp:329)
+---
+> dsncuiapi.para DsNcUiApi::DsNcUiApi (dsncuiapi.cpp:75)
+> sysdeps.info restoring DNS settings... (sysdeps.cpp:975)
+> sysdeps.error rename /etc/jnpr-nc-resolv.conf => /etc/resolv.conf failed wirh error 2 (sysdeps.cpp:978)
+> sysdeps.error rename /etc/jnpr-nc-hosts.bak => /etc/hosts failed wirh error 2 (sysdeps.cpp:982)
+> IpcConn.error bind failed to port 4242. Error 98 (ncipc.cpp:85)
+> dsncuiapi.para DsNcUiApi::~DsNcUiApi (dsncuiapi.cpp:83)
+> pulseui.info pid of pulsesvc = 0 (pulseUi.cpp:145)
+> DSInet.info IVE host 169.230.251.90 resolved to 169.230.251.90, port 443 (dsinet.cpp:329)
+> dsssl.warn ssl_init : Failed to load CA certificates (DSSSLSock.cpp:1515)
+> dsssl.info verify_server_cert_callback : Certificate verification - Successful (DSSSLSock.cpp:1577)
+> dsssl.info verify_server_cert_callback : Certificate verification - Successful (DSSSLSock.cpp:1577)
+> dsssl.info verify_server_cert_callback : Certificate verification - Successful (DSSSLSock.cpp:1577)
+> dsssl.info verify_server_cert_callback : Certificate verification - Successful (DSSSLSock.cpp:1577)
+> pulseui.info Succesfully signed out from pulse (pulseUi.cpp:1100)
+> pulseui.info pid of pulsesvc = 0 (pulseUi.cpp:145)
+> pulseui.info pulsesvc is already terminated (pulseUi.cpp:193)
+> DSInet.info IVE host 169.230.251.90 resolved to 169.230.251.90, port 443 (dsinet.cpp:329)
+55a49,51
+> pulseui.info Succesfully signed out from pulse (pulseUi.cpp:1118)
+> pulseui.info pid of pulsesvc = 0 (pulseUi.cpp:145)
+> pulseui.info pulsesvc is already terminated (pulseUi.cpp:193)
+```
