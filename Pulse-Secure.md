@@ -25,7 +25,10 @@ pulseUi
 
 ### Pulse Secure Command-Line Client
 
-It appears that the Pulse command-line interface is not supported as of now (Sept 2017).  People who can successfully connect via the GUI reports that they fail to connect via the command-line client.  It is not clear whether the problem is due to using incorrect command-line options or the VPN server is not configured to accept success requests.
+The Pulse Secure command-line client can be launched as:
+```sh
+$ /usr/local/pulse/pulsesvc -h remote.ucsf.edu -r "Single-Factor Pulse Clients" -u ${MYACCESS_USER} -o ${MYACCESS_PWD}
+```
 
 
 ### Logs
